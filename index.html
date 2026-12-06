@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive demonstration of local cropping for conservative photo restoration.">
+<title>Evaluating Local Cropping for Conservative Photo Restoration</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <header>
+    <p class="course">CDT501 · Individual project</p>
+    <h1>Evaluating Local Cropping for Conservative Photo Restoration</h1>
+    <p>Compare how the same number of damaged pixels can produce different crop layouts and repair times.</p>
+  </header>
+  <section aria-labelledby="demo-title">
+    <h2 id="demo-title">Repair demonstration</h2>
+    <label for="layout">Damage layout</label>
+    <select id="layout">
+      <option value="compact">Single region</option>
+      <option value="clustered">Clustered spots</option>
+      <option value="distributed">Distributed spots</option>
+    </select>
+    <div class="views" role="group" aria-label="Image view">
+      <button type="button" data-view="comparison" aria-pressed="true">Compare</button>
+      <button type="button" data-view="crops" aria-pressed="false">Crop boxes</button>
+      <button type="button" data-view="changes" aria-pressed="false">Change map</button>
+    </div>
+    <div class="comparison" id="display">
+      <img id="background" width="768" height="576" alt="Locally repaired synthetic landscape">
+      <img id="overlay" width="768" height="576" alt="" aria-hidden="true">
+    </div>
+    <div id="slider-controls">
+      <label for="split">Damaged image on the left · Repaired image on the right</label>
+      <input type="range" id="split" min="0" max="100" value="50">
+    </div>
+    <p id="detail" aria-live="polite"></p>
+    <p class="note">These images were generated for this demo. The OpenCV repair steps were run in advance, and the controls switch between their saved outputs.</p>
+  </section>
+  <section aria-labelledby="results-title">
+    <h2 id="results-title">Measured repair speed</h2>
+    <p>Each cell gives the median full-image time divided by local repair time across the three source images in the controlled experiment. A ratio above 1 means local cropping was faster.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Image size</th><th scope="col">Single region</th><th scope="col">Clustered spots</th><th scope="col">Distributed spots</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">768 × 576</th><td>1.43×</td><td>1.37×</td><td>0.80×</td></tr>
+          <tr><th scope="row">1536 × 1152</th><td>1.38×</td><td>1.43×</td><td>1.14×</td></tr>
+          <tr><th scope="row">2304 × 1728</th><td>1.42×</td><td>1.44×</td><td>1.35×</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>On the 45 held-out images, local cropping was faster in nine cases. The median per-image speed ratio was <strong>0.87×</strong>. The final outputs agreed pixel for pixel on all 45 held-out images and all 27 controlled cases.</p>
+  </section>
+  <footer>WU Kangrun · Base inpainting method adapted from the CDT501 Group app v2 prototype.</footer>
+</main>
+<script src="demo.js"></script>
+</html>
